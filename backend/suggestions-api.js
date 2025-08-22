@@ -7,6 +7,28 @@ app.use(cors());
 app.use(express.json());
 
 const suggestionsDatabase = {
+  'ekonomi': [
+    'Enflasyon nedir ve nasıl hesaplanır?',
+    'Faiz oranları nasıl belirlenir?',
+    'GSYH nedir ve nasıl ölçülür?',
+    'Merkez bankası politikaları nelerdir?',
+    'Para politikası araçları nelerdir?',
+    'Ekonomik büyüme nasıl hesaplanır?',
+    'İşsizlik oranı nasıl belirlenir?',
+    'Ekonomik döngüler nasıl işler?'
+  ],
+  
+  'finans': [
+    'Borsa nasıl çalışır?',
+    'Yatırım yaparken nelere dikkat edilmeli?',
+    'Kredi çekerken dikkat edilecekler neler?',
+    'Sigorta türleri nelerdir?',
+    'Emeklilik planlaması nasıl yapılır?',
+    'Vergi hesaplama nasıl yapılır?',
+    'Portföy çeşitlendirme nedir?',
+    'Risk yönetimi nasıl yapılır?'
+  ],
+  
   'kripto': [
     'Bitcoin nasıl çalışır?',
     'Blockchain teknolojisi nedir?',
@@ -17,6 +39,7 @@ const suggestionsDatabase = {
     'Kripto mining nasıl yapılır?',
     'Kripto borsaları güvenli mi?'
   ],
+  
   'bitcoin': [
     'Bitcoin nasıl çalışır?',
     'Bitcoin cüzdanı nasıl oluşturulur?',
@@ -27,6 +50,7 @@ const suggestionsDatabase = {
     'Bitcoin transferi nasıl yapılır?',
     'Bitcoin mining nedir?'
   ],
+  
   'blockchain': [
     'Blockchain teknolojisi nedir?',
     'Smart contract nedir?',
@@ -36,6 +60,50 @@ const suggestionsDatabase = {
     'Blockchain kullanım alanları',
     'Blockchain vs geleneksel veritabanları',
     'Blockchain ölçeklenebilirlik sorunu'
+  ],
+  
+  'borsa': [
+    'Hisse senedi nedir?',
+    'Borsa endeksleri nasıl hesaplanır?',
+    'Teknik analiz nedir?',
+    'Temel analiz nasıl yapılır?',
+    'Stop-loss nedir?',
+    'Margin trading nasıl çalışır?',
+    'Borsa emirleri nelerdir?',
+    'Borsa psikolojisi nedir?'
+  ],
+  
+  'yatırım': [
+    'Yatırım türleri nelerdir?',
+    'Risk-getiri ilişkisi nedir?',
+    'Dollar cost averaging nedir?',
+    'Compound interest nasıl çalışır?',
+    'Yatırım stratejileri nelerdir?',
+    'Portföy yönetimi nasıl yapılır?',
+    'Yatırım fonları nedir?',
+    'Altın yatırımı nasıl yapılır?'
+  ],
+  
+  'kredi': [
+    'Kredi türleri nelerdir?',
+    'Kredi notu nedir?',
+    'Kredi faiz oranları nasıl belirlenir?',
+    'Kredi ödeme planı nasıl hesaplanır?',
+    'Kredi erken ödeme avantajları',
+    'Kredi kartı vs taksitli kredi',
+    'Kredi limiti nasıl artırılır?',
+    'Kredi çekme şartları nelerdir?'
+  ],
+  
+  'sigorta': [
+    'Sigorta türleri nelerdir?',
+    'Hayat sigortası nasıl çalışır?',
+    'Sağlık sigortası avantajları',
+    'Araç sigortası türleri',
+    'Konut sigortası kapsamı',
+    'Sigorta primi nasıl hesaplanır?',
+    'Sigorta tazminatı nasıl alınır?',
+    'Sigorta şirketi seçimi nasıl yapılır?'
   ],
   
   'eft': [
@@ -48,6 +116,7 @@ const suggestionsDatabase = {
     'EFT güvenli mi?',
     'EFT limitleri nelerdir?'
   ],
+  
   'havale': [
     'Banka havalesi nasıl yapılır?',
     'Havale vs EFT farkı nedir?',
@@ -59,156 +128,48 @@ const suggestionsDatabase = {
     'Havale yaparken dikkat edilecekler'
   ],
   
-  'yapay zeka': [
-    'Machine learning nedir?',
-    'Deep learning nasıl çalışır?',
-    'ChatGPT nasıl eğitildi?',
-    'AI güvenliği hakkında ne düşünüyorsun?',
-    'Yapay zeka işsizliğe neden olur mu?',
-    'AI etik kuralları nelerdir?',
-    'AI vs insan zekası',
-    'AI gelecekte ne yapabilir?'
-  ],
-  'ai': [
-    'Machine learning nedir?',
-    'Deep learning nasıl çalışır?',
-    'ChatGPT nasıl eğitildi?',
-    'AI güvenliği hakkında ne düşünüyorsun?',
-    'Yapay zeka işsizliğe neden olur mu?',
-    'AI etik kuralları nelerdir?',
-    'AI vs insan zekası',
-    'AI gelecekte ne yapabilir?'
+  'vergi': [
+    'Vergi türleri nelerdir?',
+    'Gelir vergisi nasıl hesaplanır?',
+    'KDV nasıl hesaplanır?',
+    'Vergi beyannamesi nasıl verilir?',
+    'Vergi indirimleri nelerdir?',
+    'Vergi muafiyetleri nelerdir?',
+    'Vergi planlaması nasıl yapılır?',
+    'Vergi iadesi nasıl alınır?'
   ],
   
-  'kod': [
-    'Hangi programlama dili öğrenmeliyim?',
-    'Kod optimizasyonu nasıl yapılır?',
-    'Debugging teknikleri nelerdir?',
-    'Web geliştirme için hangi teknolojiler?',
-    'Mobil uygulama nasıl geliştirilir?',
-    'Kod kalitesi nasıl artırılır?',
-    'Version control nedir?',
-    'Test yazma nasıl öğrenilir?'
-  ],
-  'programlama': [
-    'Hangi programlama dili öğrenmeliyim?',
-    'Kod optimizasyonu nasıl yapılır?',
-    'Debugging teknikleri nelerdir?',
-    'Web geliştirme için hangi teknolojiler?',
-    'Mobil uygulama nasıl geliştirilir?',
-    'Kod kalitesi nasıl artırılır?',
-    'Version control nedir?',
-    'Test yazma nasıl öğrenilir?'
+  'döviz': [
+    'Döviz kurları nasıl belirlenir?',
+    'Forex piyasası nasıl çalışır?',
+    'Döviz riski nasıl yönetilir?',
+    'Döviz çiftleri nelerdir?',
+    'Döviz arbitrajı nedir?',
+    'Döviz swap işlemleri',
+    'Döviz forward işlemleri',
+    'Döviz opsiyonları nasıl çalışır?'
   ],
   
-  'teknoloji': [
-    'Gelecekte hangi teknolojiler öne çıkacak?',
-    'IoT cihazları güvenli mi?',
-    '5G teknolojisi ne sağlayacak?',
-    'Sanal gerçeklik nasıl çalışır?',
-    'Artırılmış gerçeklik nedir?',
-    'Quantum computing nedir?',
-    'Edge computing avantajları',
-    'Cloud computing güvenliği'
+  'altın': [
+    'Altın fiyatı nasıl belirlenir?',
+    'Altın yatırımı nasıl yapılır?',
+    'Altın türleri nelerdir?',
+    'Altın vs altın hisse senetleri',
+    'Altın ETF nedir?',
+    'Altın madenciliği nasıl çalışır?',
+    'Altın rezervleri nelerdir?',
+    'Altın standardı nedir?'
   ],
   
-  'sağlık': [
-    'Bu hastalığın belirtileri nelerdir?',
-    'Hangi doktora gitmeliyim?',
-    'Tedavi süreci nasıl işler?',
-    'İlaç kullanımında dikkat edilecekler?',
-    'Alternatif tedavi yöntemleri var mı?',
-    'Koruyucu sağlık önlemleri',
-    'Beslenme ve sağlık ilişkisi',
-    'Egzersiz ve sağlık'
-  ],
-  
-  'eğitim': [
-    'Online eğitim platformları hangileri?',
-    'Yeni bir dil nasıl öğrenilir?',
-    'Hangi sertifikalar değerli?',
-    'Uzaktan eğitim avantajları neler?',
-    'Öğrenme teknikleri nelerdir?',
-    'Hafıza geliştirme yöntemleri',
-    'Hızlı okuma teknikleri',
-    'Not alma yöntemleri'
-  ],
-  
-  'spor': [
-    'Bu spor nasıl öğrenilir?',
-    'Hangi ekipmanlar gerekli?',
-    'Antrenman programı nasıl hazırlanır?',
-    'Spor yaralanmaları nasıl önlenir?',
-    'Beslenme nasıl olmalı?',
-    'Spor motivasyonu nasıl artırılır?',
-    'Spor ve yaşam dengesi',
-    'Profesyonel spor kariyeri'
-  ],
-  
-  'yemek': [
-    'Bu yemeğin tarifi nedir?',
-    'Hangi malzemeler gerekli?',
-    'Pişirme süresi ne kadar?',
-    'Alternatif malzemeler kullanılabilir mi?',
-    'Püf noktaları nelerdir?',
-    'Yemek sunumu nasıl yapılır?',
-    'Yemek fotoğrafı nasıl çekilir?',
-    'Yemek blogu nasıl başlatılır?'
-  ],
-  
-  'seyahat': [
-    'Bu yere nasıl gidilir?',
-    'En iyi sezon ne zaman?',
-    'Hangi oteller önerilir?',
-    'Gezilecek yerler neler?',
-    'Bütçe nasıl planlanır?',
-    'Seyahat sigortası gerekli mi?',
-    'Seyahat belgeleri neler?',
-    'Seyahat güvenliği nasıl sağlanır?'
-  ],
-  
-  'ekonomi': [
-    'Enflasyon nedir ve nasıl hesaplanır?',
-    'Faiz oranları nasıl belirlenir?',
-    'Borsa nasıl çalışır?',
-    'Yatırım yaparken nelere dikkat edilmeli?',
-    'Kredi çekerken dikkat edilecekler neler?',
-    'Sigorta türleri nelerdir?',
-    'Emeklilik planlaması nasıl yapılır?',
-    'Vergi hesaplama nasıl yapılır?'
-  ],
-  
-  'bilim': [
-    'Bilimsel yöntem nedir?',
-    'Araştırma nasıl yapılır?',
-    'Bilimsel makale nasıl yazılır?',
-    'Laboratuvar güvenliği nasıl sağlanır?',
-    'Veri analizi nasıl yapılır?',
-    'İstatistiksel testler nelerdir?',
-    'Bilimsel konferanslara nasıl katılınır?',
-    'Akademik yayın süreci nasıl işler?'
-  ],
-  
-  'sanat': [
-    'Resim yapma teknikleri nelerdir?',
-    'Fotoğrafçılık nasıl öğrenilir?',
-    'Müzik aleti çalmayı nasıl öğrenirim?',
-    'Dans türleri nelerdir?',
-    'Tiyatro oyunculuğu nasıl öğrenilir?',
-    'Edebiyat türleri nelerdir?',
-    'Sinema yapımı nasıl yapılır?',
-    'El sanatları nelerdir?'
-  ],
-  
-  'psikoloji': [
-    'Stres nasıl yönetilir?',
-    'Motivasyon nasıl artırılır?',
-    'İletişim becerileri nasıl geliştirilir?',
-    'Özgüven nasıl artırılır?',
-    'Zaman yönetimi nasıl yapılır?',
-    'Çatışma çözümü nasıl yapılır?',
-    'Duygusal zeka nasıl geliştirilir?',
-    'Hafıza teknikleri nelerdir?'
+  'gayrimenkul': [
+    'Gayrimenkul yatırımı nasıl yapılır?',
+    'Konut kredisi nasıl alınır?',
+    'Gayrimenkul değerleme nasıl yapılır?',
+    'Kira geliri vergisi nasıl hesaplanır?',
+    'Gayrimenkul yatırım fonları',
+    'REIT nedir?',
+    'Gayrimenkul piyasası döngüleri',
+    'Gayrimenkul yatırım stratejileri'
   ]
 };
 

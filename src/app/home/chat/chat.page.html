@@ -1,0 +1,93 @@
+<ion-header class="dark-header">
+  <ion-toolbar class="dark-toolbar">
+    <div class="toolbar-row">
+      <div class="genex-logo">
+        <div class="robot-icon">🤖</div>
+        <div class="genex-text">
+          <h1>Genex AI</h1>
+          <span class="online-status" [ngClass]="{ online: isApiOnline, offline: !isApiOnline }">
+            {{ isApiOnline ? 'Çevrimiçi' : 'Çevrimdışı' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="dark-content">
+  <div class="messages" #chatContainer>
+    <div class="empty" *ngIf="messages.length === 0">
+      <div class="logo">💬</div>
+      <div>Mesaj yok. Aşağıdan yazmaya başla.</div>
+    </div>
+
+    <ng-container *ngFor="let m of messages">
+      <div class="message"
+           [ngClass]="{ you: m.user === 'you', bot: m.user === 'bot' }">
+        <div class="avatar bot-avatar" *ngIf="m.user === 'bot'">🤖</div>
+
+        <div class="bubble" [ngClass]="{ userBubble: m.user === 'you', botBubble: m.user === 'bot' }">
+          <p class="message-text">{{ m.text }}</p>
+          <span class="timestamp">{{ m.time | date:'HH:mm' }}</span>
+        </div>
+
+        <div class="avatar you-avatar" *ngIf="m.user === 'you'">😎</div>
+      </div>
+      
+
+      <div class="suggestions-section" *ngIf="m.user === 'bot' && m.suggestions && m.suggestions.length > 0">
+        <button 
+          class="suggestions-toggle-btn"
+          (click)="toggleSuggestions(m)"
+          [class.expanded]="m.showSuggestions">
+          <span class="toggle-text">
+            {{ m.showSuggestions ? '💡 Önerileri gizle' : '💡 Bunları da merak ediyor musun?' }}
+          </span>
+          <ion-icon 
+            [name]="m.showSuggestions ? 'chevron-up' : 'chevron-down'"
+            class="toggle-icon">
+          </ion-icon>
+        </button>
+        
+        <div class="suggestions-list" *ngIf="m.showSuggestions">
+          <div class="suggestion-item" 
+               *ngFor="let suggestion of m.suggestions; let i = index"
+               (click)="onSuggestionSelected(suggestion)">
+            <span class="suggestion-number">{{ i + 1 }}</span>
+            <span class="suggestion-text">{{ suggestion }}</span>
+            <ion-icon name="arrow-forward" class="arrow-icon"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="typing" *ngIf="isUserTyping">
+      <div class="typing-indicator">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="dark-footer">
+  <ion-toolbar class="dark-footer-toolbar">
+    <div class="composer">
+      <div class="field">
+        <button id="composer-menu" class="menu-icon-btn" type="button" aria-label="Menü" (click)="openMenuPopover($event)">
+          <ion-icon name="ellipsis-vertical"></ion-icon>
+        </button>
+        <textarea
+          [(ngModel)]="userInput"
+          (input)="onUserTyping()"
+          (keydown)="handleKeyDown($event)"
+          placeholder="Mesaj yaz..."
+          class="dark-input"
+          rows="1"></textarea>
+        <button class="send-button" (click)="sendMessage()" [disabled]="isLoading">
+          <ion-icon name="play" slot="icon-only"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-footer>
+

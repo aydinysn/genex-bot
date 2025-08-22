@@ -1,0 +1,14 @@
+{
+  "/api/chat": {
+    "target": "https://mobil.geneks.com.tr:4506",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api/suggestions": {
+    "target": "http://localhost:3001",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

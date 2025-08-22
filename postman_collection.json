@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "Chatbot API Collection",
+    "description": "Chatbot uygulaması için API test koleksiyonu - Response formatı: { isSuccess: boolean, message: string|null, data: { answer: string } }",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Chat API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Merhaba, nasılsın?\"\n}"
+        },
+        "url": {
+          "raw": "https://mobil.geneks.com.tr:4506/api/chat",
+          "protocol": "https",
+          "host": ["mobil", "geneks", "com", "tr"],
+          "port": "4506",
+          "path": ["api", "chat"]
+        },
+        "description": "Chatbot API'sine mesaj gönderme - Response: { isSuccess: boolean, message: string|null, data: { answer: string } }"
+      },
+      "response": []
+    },
+    {
+      "name": "Suggestions API",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Fon nedir?\"\n}"
+        },
+        "url": {
+          "raw": "https://mobil.geneks.com.tr:4506/api/suggestions",
+          "protocol": "https",
+          "host": ["mobil", "geneks", "com", "tr"],
+          "port": "4506",
+          "path": ["api", "suggestions"]
+        },
+        "description": "Benzer soruları getirme - Response: { isSuccess: boolean, message: string|null, data: { suggestions: string[] } }"
+      },
+      "response": []
+    },
+    {
+      "name": "Fon Nedir?",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Fon nedir?\"\n}"
+        },
+        "url": {
+          "raw": "https://mobil.geneks.com.tr:4506/api/chat",
+          "protocol": "https",
+          "host": ["mobil", "geneks", "com", "tr"],
+          "port": "4506",
+          "path": ["api", "chat"]
+        },
+        "description": "Fon hakkında bilgi alma"
+      },
+      "response": []
+    },
+    {
+      "name": "Yatırım Nedir?",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Yatırım nedir?\"\n}"
+        },
+        "url": {
+          "raw": "https://mobil.geneks.com.tr:4506/api/chat",
+          "protocol": "https",
+          "host": ["mobil", "geneks", "com", "tr"],
+          "port": "4506",
+          "path": ["api", "chat"]
+        },
+        "description": "Yatırım hakkında bilgi alma"
+      },
+      "response": []
+    },
+    {
+      "name": "Risk Profili",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Risk profili nasıl belirlenir?\"\n}"
+        },
+        "url": {
+          "raw": "https://mobil.geneks.com.tr:4506/api/chat",
+          "protocol": "https",
+          "host": ["mobil", "geneks", "com", "tr"],
+          "port": "4506",
+          "path": ["api", "chat"]
+        },
+        "description": "Risk profili belirleme hakkında bilgi alma"
+      },
+      "response": []
+    },
+    {
+      "name": "Fon Alım-Satımı",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Fon alım-satımı nasıl yapılır?\"\n}"
+        },
+        "url": {
+          "raw": "https://mobil.geneks.com.tr:4506/api/chat",
+          "protocol": "https",
+          "host": ["mobil", "geneks", "com", "tr"],
+          "port": "4506",
+          "path": ["api", "chat"]
+        },
+        "description": "Fon alım-satım işlemleri hakkında bilgi alma"
+      },
+      "response": []
+    },
+    {
+      "name": "Fon Türleri",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Fon türleri nelerdir?\"\n}"
+        },
+        "url": {
+          "raw": "https://mobil.geneks.com.tr:4506/api/chat",
+          "protocol": "https",
+          "host": ["mobil", "geneks", "com", "tr"],
+          "port": "4506",
+          "path": ["api", "chat"]
+        },
+        "description": "Fon türleri hakkında bilgi alma"
+      },
+      "response": []
+    }
+  ]
+} 

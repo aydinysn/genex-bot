@@ -1,0 +1,27 @@
+{
+  "name": "chatbot-suggestions-api",
+  "version": "1.0.0",
+  "description": "Chatbot için dinamik öneriler API'si",
+  "main": "suggestions-api.js",
+  "scripts": {
+    "start": "node suggestions-api.js",
+    "dev": "nodemon suggestions-api.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "chatbot",
+    "suggestions",
+    "api",
+    "nodejs",
+    "express"
+  ],
+  "author": "Genex AI",
+  "license": "MIT"
+}
+
